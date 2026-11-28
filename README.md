@@ -1,24 +1,16 @@
 # Superpowers for OpenClaw
 
-Bring [superpowers](https://github.com/obra/superpowers) development workflow skills to [OpenClaw](https://openclaw.ai).
+Install all 14 [obra/superpowers](https://github.com/obra/superpowers) workflow skills into [OpenClaw](https://openclaw.ai)'s native skill system.
 
-## Why
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/overview-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/overview-light.svg">
+  <img alt="superpowers-openclaw symlinking 14 Superpowers SKILL.md workflows into OpenClaw native discovery" src="./assets/overview-light.svg" width="100%">
+</picture>
 
-Superpowers gives coding agents a complete development workflow: brainstorming, planning, TDD, debugging, code review, and more. It works with Claude Code, Cursor, Codex, and OpenCode — but not OpenClaw.
+Superpowers ships structured workflows for brainstorming, planning, TDD, debugging, and code review across Claude Code, Cursor, Codex, and OpenCode. This repo wires those same 14 `SKILL.md` skills into OpenClaw, along with role templates for multi-agent setups and a `.openclaw/` adapter structured for upstreaming.
 
-**superpowers-openclaw** installs all 14 superpowers skills into OpenClaw's native skill system. Whether you run a single agent or a fleet of specialists, every agent gets access to battle-tested development workflows out of the box.
-
-For multi-agent setups, role-based templates help you map the right skills to the right agents — coders get TDD and debugging, orchestrators get planning and delegation, reviewers get systematic investigation.
-
-## What You Get
-
-- **14 development workflow skills** available to your agents
-- **Role-based templates** for common agent roles (coder, orchestrator, reviewer, researcher, writer)
-- **One-command installer** with selective install, dry-run, and idempotent updates
-- **Clean uninstaller** that never touches your custom skills
-- **PR-ready adapter** (`.openclaw/`) for contributing OpenClaw support back to superpowers
-
-## Quick Start
+## Quick start
 
 ```bash
 git clone https://github.com/maloqab/superpowers-openclaw.git
@@ -27,67 +19,63 @@ cd superpowers-openclaw
 openclaw gateway restart
 ```
 
-Verify:
+Verify that OpenClaw picked them up:
+
 ```bash
 openclaw skills list | grep openclaw-managed
 ```
 
-## Skills Reference
+## How it works
 
-| Skill | What It Does | Best For |
-|-------|-------------|----------|
-| **test-driven-development** | RED-GREEN-REFACTOR cycle enforcement | Coder |
-| **systematic-debugging** | 4-phase root cause investigation | Coder, Reviewer |
-| **verification-before-completion** | Evidence before claims of "done" | All agents |
-| **brainstorming** | Design exploration before implementation | Coder, Orchestrator, Writer |
-| **writing-plans** | Break projects into bite-sized tasks | Coder, Orchestrator |
-| **executing-plans** | Batch execution with review checkpoints | Coder |
-| **dispatching-parallel-agents** | Coordinate concurrent independent work | Coder, Orchestrator |
-| **subagent-driven-development** | Per-task subagent dispatch with review | Coder, Orchestrator |
-| **requesting-code-review** | Structured review requests | Orchestrator, Reviewer |
-| **receiving-code-review** | Handle feedback without blind agreement | Coder, Reviewer |
-| **using-git-worktrees** | Isolated workspace for feature branches | Coder |
-| **finishing-a-development-branch** | Merge/PR/cleanup decision workflow | Coder |
-| **writing-skills** | Create and test new skills | Writer |
-| **using-superpowers** | How agents discover and use skills | All agents |
+OpenClaw scans `~/.openclaw/skills/` at boot for directories containing `SKILL.md` files with YAML frontmatter. `./install.sh` clones `obra/superpowers` into `~/.openclaw/superpowers/` and symlinks each skill into `~/.openclaw/skills/`, so OpenClaw loads them natively as `openclaw-managed` skills.
 
-## Agent Role Templates
+## Skills included
 
-If you run multiple agents with different roles, copy the relevant template into each agent's SOUL.md:
+| Skill | Purpose | Typical role |
+| --- | --- | --- |
+| `test-driven-development` | RED-GREEN-REFACTOR cycle enforcement | Coder |
+| `systematic-debugging` | Four-phase root cause investigation | Coder, Reviewer |
+| `verification-before-completion` | Require verification evidence before claiming done | All agents |
+| `brainstorming` | Design exploration before writing code | Coder, Orchestrator, Writer |
+| `writing-plans` | Break projects into ordered tasks | Coder, Orchestrator |
+| `executing-plans` | Batch execution with review checkpoints | Coder |
+| `dispatching-parallel-agents` | Coordinate concurrent independent work | Coder, Orchestrator |
+| `subagent-driven-development` | Per-task subagent dispatch with review | Coder, Orchestrator |
+| `requesting-code-review` | Structured code review requests | Orchestrator, Reviewer |
+| `receiving-code-review` | Evaluate feedback critically before applying | Coder, Reviewer |
+| `using-git-worktrees` | Isolated worktrees for feature branches | Coder |
+| `finishing-a-development-branch` | Merge, PR, or cleanup decision flow | Coder |
+| `writing-skills` | Author and test new skills | Writer |
+| `using-superpowers` | Discover and invoke available skills | All agents |
 
-| Role | Template | Key Skills |
-|------|----------|-----------|
-| **Coder** | [`templates/coder.md`](templates/coder.md) | TDD, debugging, verification, git worktrees |
-| **Orchestrator** | [`templates/orchestrator.md`](templates/orchestrator.md) | Brainstorming, planning, parallel dispatch |
-| **Reviewer** | [`templates/reviewer.md`](templates/reviewer.md) | Debugging, verification, code review |
-| **Researcher** | [`templates/researcher.md`](templates/researcher.md) | Brainstorming, debugging, verification |
-| **Writer** | [`templates/writer.md`](templates/writer.md) | Brainstorming, planning, writing skills |
+## Agent role templates
 
-Running a single agent? The **coder** template covers the broadest set of skills. See [`docs/agent-roles.md`](docs/agent-roles.md) for the complete mapping table and rationale.
+For multi-agent setups, copy the matching template into each agent's `SOUL.md`. If you run a single agent, `coder` covers the widest set of workflows.
+
+| Role | Template | Focus |
+| --- | --- | --- |
+| Coder | [`templates/coder.md`](templates/coder.md) | TDD, debugging, verification, git worktrees |
+| Orchestrator | [`templates/orchestrator.md`](templates/orchestrator.md) | Brainstorming, planning, parallel dispatch |
+| Reviewer | [`templates/reviewer.md`](templates/reviewer.md) | Debugging, verification, code review |
+| Researcher | [`templates/researcher.md`](templates/researcher.md) | Brainstorming, debugging, verification |
+| Writer | [`templates/writer.md`](templates/writer.md) | Brainstorming, planning, writing skills |
+
+See [`docs/agent-roles.md`](docs/agent-roles.md) for the full mapping and rationale.
 
 ## Customization
 
-### Install only specific skills
-
 ```bash
+# Install specific skills only
 ./install.sh --skills brainstorming,test-driven-development,systematic-debugging
-```
 
-### Exclude specific skills
-
-```bash
+# Exclude specific skills
 ./install.sh --exclude writing-skills,using-superpowers
-```
 
-### Preview before installing
-
-```bash
+# Preview changes without creating symlinks
 ./install.sh --dry-run
 ```
 
-### Filter skills per agent
-
-Add a `skills` array to your agent config in `~/.openclaw/openclaw.json`:
+To restrict skills per agent, add a `skills` array in `~/.openclaw/openclaw.json`:
 
 ```json
 {
@@ -102,52 +90,36 @@ Add a `skills` array to your agent config in `~/.openclaw/openclaw.json`:
 }
 ```
 
-## Updating
+## Updating and uninstalling
 
-Skills update through symlinks — just pull:
+Because skills are symlinked, pulling upstream updates them immediately:
 
 ```bash
 cd ~/.openclaw/superpowers && git pull
 ```
 
-If upstream adds new skills, re-run the installer to create symlinks for them.
+Re-run `./install.sh` if upstream adds new skills.
 
-## Uninstalling
+To remove the installed symlinks without touching your custom skills:
 
 ```bash
-./uninstall.sh
+./uninstall.sh                 # interactive
+./uninstall.sh --yes           # skip confirmation
+./uninstall.sh --purge         # also remove ~/.openclaw/superpowers
+./uninstall.sh --skills LIST   # remove specific skills only
 ```
 
-Options:
-- `--yes` — skip confirmation
-- `--purge` — also remove the superpowers clone
-- `--skills LIST` — remove only specific skills
+## Upstream adapter and docs
 
-## How It Works
-
-OpenClaw has native skill discovery: it scans `~/.openclaw/skills/` for directories containing `SKILL.md` files and injects them into agent sessions at boot. Superpowers skills use the same `SKILL.md` format with YAML frontmatter.
-
-This project:
-1. Clones superpowers to `~/.openclaw/superpowers/`
-2. Creates individual symlinks from each skill into `~/.openclaw/skills/`
-3. OpenClaw discovers them as `openclaw-managed` skills automatically
-
-No plugins, hooks, or adapters needed. Native compatibility.
-
-## Contributing to Superpowers
-
-The `.openclaw/` directory in this repo is designed to be submitted as a PR to [obra/superpowers](https://github.com/obra/superpowers), adding OpenClaw as a supported platform alongside Claude Code, Cursor, Codex, and OpenCode.
-
-## Docs
-
-- [Detailed platform guide](docs/README.openclaw.md) — installation, architecture, troubleshooting
-- [Agent role mapping](docs/agent-roles.md) — which skills for which agent roles
-
-## License
-
-MIT — see [LICENSE](LICENSE)
+- `.openclaw/` is structured to be submitted upstream to [obra/superpowers](https://github.com/obra/superpowers).
+- [Detailed platform guide](docs/README.openclaw.md) covers installation, architecture, and troubleshooting.
+- [Agent role mapping](docs/agent-roles.md) documents which skills fit each agent role.
 
 ## Credits
 
 - [Superpowers](https://github.com/obra/superpowers) by Jesse Vincent ([@obra](https://github.com/obra))
 - [OpenClaw](https://openclaw.ai)
+
+## License
+
+[MIT](LICENSE)
